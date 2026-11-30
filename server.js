@@ -33,5 +33,5 @@ app.post('/api/chat', async (req, res) => {
   }
 });
 
-app.get('*', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+app.get('*', (_req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 app.listen(PORT, () => console.log(`Lexis IA disponible sur http://localhost:${PORT}`));
