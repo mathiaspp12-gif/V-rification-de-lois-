@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827"><meta name="description" content="Lexis IA, assistant d'information juridique en droit français.">
+  <title>Lexis IA — Assistant juridique</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">L<span>+</span></div><div><strong>LEXIS <i>IA</i></strong><small>ASSISTANT JURIDIQUE</small></div></div>
+    <button class="new-chat" id="newChat"><span>＋</span> Nouvelle analyse</button>
+    <div class="side-label">ESPACE DE TRAVAIL</div>
+    <button class="nav-item active" data-view="chat"><span class="nav-icon">◈</span> Assistant juridique</button>
+    <button class="nav-item" data-view="history"><span class="nav-icon">◷</span> Historique <span class="nav-count" id="historyCount">0</span></button>
+    <button class="nav-item" data-view="research"><span class="nav-icon">⌕</span> Recherche juridique</button>
+    <div class="side-label tools-label">RESSOURCES OFFICIELLES</div>
+    <a class="resource" href="https://www.legifrance.gouv.fr/" target="_blank" rel="noreferrer"><span>↗</span> Légifrance</a>
+    <a class="resource" href="https://www.service-public.fr/" target="_blank" rel="noreferrer"><span>↗</span> Service-Public.fr</a>
+    <a class="resource" href="https://www.justice.fr/" target="_blank" rel="noreferrer"><span>↗</span> Justice.fr</a>
+    <div class="sidebar-bottom"><div class="secure-line"><span class="status-dot"></span><span id="engineStatus">Vérification du moteur IA…</span></div><button class="profile" id="aboutBtn"><div class="avatar">L</div><div><b>Lexis IA</b><small>À propos & confidentialité</small></div><span class="more">···</span></button></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><button class="mobile-menu" id="mobileMenu">☰</button><div class="crumb">Espace juridique <span>/</span> <b id="pageTitle">Assistant juridique</b></div><div class="top-actions"><span class="secure-pill"><span class="status-dot"></span> Espace privé</span><button class="icon-btn" id="themeBtn" title="Changer le thème">◐</button></div></header>
+    <section class="view active" id="chatView">
+      <div class="welcome" id="welcome">
+        <div class="eyebrow"><span class="spark">✦</span> VOTRE ASSISTANT EN DROIT FRANÇAIS</div>
+        <h1>Le droit, <em>plus clair.</em></h1>
+        <p class="welcome-copy">Décrivez votre situation. Lexis IA vous aide à comprendre les règles applicables et à identifier les démarches utiles.</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Quelles sont les règles générales concernant un contrat de vente entre particuliers ?"><span>⌑</span><b>Contrats & consommation</b><small>Comprendre ses droits et obligations</small><i>↗</i></button>
+          <button class="suggestion" data-prompt="Explique-moi les grandes étapes d'une procédure prud'homale en France."><span>♧</span><b>Droit du travail</b><small>Travail, contrat et démarches</small><i>↗</i></button>
+          <button class="suggestion" data-prompt="Quelles sont les démarches générales en cas de litige avec un voisin ?"><span>⌂</span><b>Vie quotidienne</b><small>Voisinage et responsabilité</small><i>↗</i></button>
+          <button class="suggestion" data-prompt="Comment retrouver et vérifier un article de loi sur Légifrance ?"><span>§</span><b>Textes de loi</b><small>Retrouver une référence officielle</small><i>↗</i></button>
+        </div>
+      </div>
+      <div class="conversation" id="conversation" aria-live="polite"></div>
+      <div class="composer-wrap"><form class="composer" id="chatForm"><textarea id="messageInput" rows="1" placeholder="Décrivez votre question juridique…" aria-label="Votre question juridique"></textarea><div class="composer-bottom"><span><span class="lock">♧</span> Évitez les noms, adresses et données confidentielles.</span><button class="send-btn" type="submit" id="sendBtn" aria-label="Envoyer">↑</button></div></form><div class="composer-note">Lexis IA peut se tromper. Vérifiez les références auprès des sources officielles.</div></div>
+    </section>
+    <section class="view secondary-view" id="historyView"><div class="section-heading"><div><div class="eyebrow">VOTRE ESPACE</div><h1>Historique</h1><p>Retrouvez vos analyses précédentes sur cet appareil.</p></div><button class="outline-btn" id="clearHistory">Effacer l'historique</button></div><div id="historyList" class="history-list"></div></section>
+    <section class="view secondary-view" id="researchView"><div class="section-heading"><div><div class="eyebrow">TEXTES & INFORMATIONS</div><h1>Recherche juridique</h1><p>Accédez directement aux bases documentaires officielles françaises.</p></div></div><div class="research-box"><label for="researchInput">Que souhaitez-vous rechercher ?</label><div class="research-field"><input id="researchInput" placeholder="Ex. : article 1240 du Code civil"><button id="researchBtn">Rechercher ↗</button></div><small>Votre recherche ouvrira le site officiel correspondant. Les résultats doivent être vérifiés.</small></div><div class="official-grid"><a href="https://www.legifrance.gouv.fr/search/all?query=" target="_blank" rel="noreferrer"><span class="official-icon">§</span><b>Légifrance</b><small>Lois, codes, décrets et jurisprudence</small><i>Ouvrir le site ↗</i></a><a href="https://www.service-public.fr/" target="_blank" rel="noreferrer"><span class="official-icon">⌂</span><b>Service-Public.fr</b><small>Fiches pratiques et démarches administratives</small><i>Ouvrir le site ↗</i></a><a href="https://www.justice.fr/" target="_blank" rel="noreferrer"><span class="official-icon">⚖</span><b>Justice.fr</b><small>Informations sur la justice et les procédures</small><i>Ouvrir le site ↗</i></a></div></section>
+    <footer class="main-footer">LEXIS IA <span>•</span> Outil d'information juridique, pas un cabinet d'avocats.</footer>
+  </main>
+</div>
+<div class="modal-backdrop" id="aboutModal"><div class="modal"><button class="modal-close" id="closeModal">×</button><div class="brand-mark modal-mark">L<span>+</span></div><h2>À propos de Lexis IA</h2><p>Lexis IA est un outil d'information et de pédagogie juridique consacré au droit français. Il ne fournit pas de consultation juridique personnalisée et ne remplace pas un avocat.</p><div class="modal-note">Les réponses peuvent contenir des erreurs ou ne pas refléter les dernières évolutions du droit. Vérifiez toujours les textes sur Légifrance et demandez conseil à un professionnel pour toute décision importante.</div><button class="primary-btn" id="closeModal2">J'ai compris</button></div></div>
+<script src="/app.js"></script>
+</body></html>
